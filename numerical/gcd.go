@@ -17,7 +17,7 @@ func GCD(x uint, y uint) uint {
 		return x
 	}
 
-	for shift := 0; (x|y)&1 == 0; shift++ {
+	for ; (x|y)&1 == 0; shift++ {
 		x = x >> 1
 		y = y >> 1
 	}
@@ -26,7 +26,7 @@ func GCD(x uint, y uint) uint {
 		x = x >> 1
 	}
 
-	for y == 0 {
+	for y != 0 {
 
 		for (y & 1) == 0 {
 			y = y >> 1
@@ -42,7 +42,5 @@ func GCD(x uint, y uint) uint {
 
 	}
 
-	y = y << shift
-
-	return y
+	return x << shift
 }
